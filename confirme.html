@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adresse confirmée · VIBES</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #010105; color: #ccc; font: 16px/1.6 -apple-system, system-ui, Segoe UI, Roboto, Arial, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 48px 22px 64px; text-align: center; }
+  img.logo { width: 84px; height: 84px; border-radius: 20px; }
+  h1 { color: #fff; font-size: 26px; margin: 18px 0 8px; }
+  .btn { display: block; text-align: center; background: #b388ff; color: #08081a; font-weight: 800; text-decoration: none;
+         border-radius: 12px; padding: 15px 16px; margin: 22px 0 10px; font-size: 17px; }
+  .btn.alt { background: transparent; color: #b388ff; border: 1px solid #b388ff; margin-top: 10px; }
+  .muted { color: #777; font-size: 13px; }
+  .hide { display: none; }
+  a { color: #00e5ff; }
+</style>
+</head>
+<body>
+<main>
+<!-- Landing page of the e-mail confirmation link (07/12/2026). Supabase confirms the address when the link is opened,
+     then sends the member here (Site URL in Authentication > URL Configuration). Before, it sent them to a page that
+     did not exist. An expired or already used link comes back with #error=... in the address. -->
+<img class="logo" src="/icon.png" alt="VIBES">
+
+<div id="ok">
+  <h1>Ton adresse est confirmée</h1>
+  <p>Ton compte VIBES est prêt. Retourne dans l'appli et connecte-toi avec ton e-mail et ton mot de passe.</p>
+  <a class="btn" href="vibes://">Ouvrir VIBES</a>
+  <p class="muted">Si le bouton ne fait rien, ouvre simplement l'appli VIBES sur ton téléphone, onglet Connexion.</p>
+</div>
+
+<div id="expired" class="hide">
+  <h1>Ce lien n'est plus valable</h1>
+  <p>Il a peut-être déjà servi, ou il a expiré. Si tu as déjà cliqué une fois, ton adresse est sûrement confirmée :
+     essaie de te connecter dans l'appli.</p>
+  <a class="btn" href="vibes://">Ouvrir VIBES</a>
+  <p class="muted">Si la connexion refuse ton compte, demande un nouveau lien dans l'appli (« Renvoyer l'e-mail »)
+     et clique sur le dernier reçu.</p>
+</div>
+
+<div id="noapp">
+  <a class="btn alt" href="https://apps.apple.com/fr/app/id6829547540">Télécharger VIBES sur l'App Store</a>
+  <p class="muted">Un souci ? <a href="mailto:contact@vibesnight.app">contact@vibesnight.app</a></p>
+</div>
+</main>
+<script>
+  // Supabase adds the result after # (or ?): an error, or a session we don't use here. Show the right message,
+  // then remove it from the address so nothing is kept in the history.
+  var params = new URLSearchParams((location.hash || '').replace(/^#/, '') + '&' + (location.search || '').replace(/^\?/, ''));
+  if (params.get('error') || params.get('error_code')) {
+    document.getElementById('ok').classList.add('hide');
+    document.getElementById('expired').classList.remove('hide');
+  }
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
