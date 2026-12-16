@@ -3,36 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIBES · La carte de la nuit électro</title>
+<title>VIBES · Les soirées électro sur une carte</title>
+<meta name="description" content="Qui joue, où, à quelle heure : VIBES met les soirées électro sur une carte. Gratuit pour les utilisateurs et les pros.">
+<meta name="theme-color" content="#07060f">
+<meta name="apple-itunes-app" content="app-id=6829547540">
+<meta property="og:title" content="Tes potes sortent ce soir. Toi, tu sais où ?">
+<meta property="og:description" content="VIBES met les soirées électro sur une carte.">
+<meta property="og:image" content="https://vibesnight.app/partage.jpg">
+<meta property="og:url" content="https://vibesnight.app/">
 <link rel="icon" href="/icon.png">
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; background: #010105; color: #ccc; font: 15px/1.6 -apple-system, system-ui, Segoe UI, Roboto, Arial, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-  header img { width: 44px; height: 44px; border-radius: 10px; }
-  header a { color: #fff; font-weight: 800; font-size: 20px; letter-spacing: 3px; text-decoration: none; }
-  h1 { color: #fff; font-size: 26px; margin: 0 0 4px; }
-  h2 { color: #b388ff; font-size: 16px; margin: 28px 0 8px; }
-  a { color: #00e5ff; }
-  .muted { color: #666; font-size: 13px; }
-  nav { margin-top: 40px; padding-top: 16px; border-top: 1px solid #1a1a3e; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #d9d3ea; font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 90% 60%, #3a0f4c 0, transparent 45%), radial-gradient(circle at 0 35%, #191452 0, transparent 45%), #07060f; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 22px 48px; }
+  header { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 800; letter-spacing: 4px; }
+  header img { width: 42px; height: 42px; border-radius: 10px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; padding: 48px 0 56px; }
+  h1 { color: #fff; font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -1px; margin: 0 0 20px; text-wrap: balance; }
+  h1 span { display: block; background: linear-gradient(90deg, #b794ff, #ff4fc3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 0 0 14px; max-width: 30em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 14px; }
+  .button { display: inline-flex; align-items: center; min-height: 52px; padding: 12px 24px; border-radius: 16px; font-weight: 700; text-decoration: none;
+    background: linear-gradient(90deg, #8f5cff, #d93fae); color: #fff; }
+  .button.second { background: none; border: 2px solid #6d52b5; color: #e3d8ff; }
+  .button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .shot { width: 100%; height: auto; max-width: 360px; justify-self: center; border-radius: 32px; border: 2px solid #8f63ff; box-shadow: 0 0 70px #a03cff66; display: block; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 36px 0; border-top: 1px solid #2a2148; }
+  h2 { color: #fff; font-size: 20px; margin: 0 0 6px; }
+  .points p, .pro p { margin: 0; }
+  .pro { padding: 32px 0; border-top: 1px solid #2a2148; }
+  .pro a, nav a { color: #cbb4ff; }
+  nav { border-top: 1px solid #2a2148; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 15px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 36px 0 40px; }
+    .button { width: 100%; justify-content: center; }
+    .points { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <main>
-<header><img src="/icon.png" alt=""><a href="/">VIBES</a></header>
+<header><img src="/icon.png" alt="">VIBES</header>
 
-<h1>La nuit électro, enfin sur une seule carte.</h1>
-<p>VIBES montre en temps réel les soirées de musique électronique autour de toi : qui joue, où et quand, ce soir comme dans trois mois, avec le lien direct pour prendre ta place.</p>
-<p>Suis tes DJs et tes clubs, dis « J'y vais », vois où ça bouge, partage tes soirées.</p>
-<p>DJs, clubs, organisateurs : publie tes dates sur VIBES et préviens automatiquement tous ceux qui te suivent. Écris-nous à <a href="mailto:contact@vibesnight.app">contact@vibesnight.app</a>.</p>
-<p class="muted">Bientôt sur l'App Store et Google Play.</p>
+<section class="hero">
+  <div>
+    <h1>Tes potes sortent ce soir. <span>Toi, tu sais où ?</span></h1>
+    <p>VIBES met les soirées électro sur une carte : qui joue, où, à quelle heure. Tu choisis la tienne et tu l'envoies à tes potes.</p>
+    <p>Gratuit pour les utilisateurs et les pros.</p>
+    <div class="buttons">
+      <a class="button" href="https://apps.apple.com/fr/app/id6829547540">Télécharger sur l'App Store</a>
+      <a class="button second" href="/testeurs.html">Android : rejoindre le test</a>
+    </div>
+  </div>
+  <img class="shot" src="/carte.jpg" width="720" height="1250" alt="La carte de VIBES avec les soirées de Paris">
+</section>
+
+<section class="points">
+  <div><h2>Toutes les soirées autour de toi</h2><p>Techno, house, trance, bass… ce soir, ce week-end ou à la date que tu veux.</p></div>
+  <div><h2>Tes DJs et tes clubs</h2><p>Suis-les et reçois une notification quand une nouvelle date sort.</p></div>
+  <div><h2>Ta place en deux touches</h2><p>Le bouton de la soirée mène directement à la billetterie.</p></div>
+</section>
+
+<section class="pro">
+  <h2>DJs, clubs, organisateurs</h2>
+  <p>Tes soirées sur la carte, et ceux qui te suivent prévenus à chaque date. Crée ta page dans l'appli ou écris-nous à <a href="mailto:contact@vibesnight.app">contact@vibesnight.app</a>.</p>
+</section>
+
 <nav>
   <a href="/cgu.html">Conditions d'utilisation</a>
   <a href="/confidentialite.html">Confidentialité</a>
   <a href="/suppression-compte.html">Supprimer mon compte</a>
-  <a href="mailto:contact@vibesnight.app">contact@vibesnight.app</a>
+  <a href="mailto:contact@vibesnight.app">Contact</a>
 </nav>
 </main>
 </body>
