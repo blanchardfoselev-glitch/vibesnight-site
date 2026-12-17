@@ -87,6 +87,7 @@
   <div class="tabs" id="tabs">
     <button data-tab="overview" class="on">Vue d'ensemble</button>
     <button data-tab="evolution">Évolution</button>
+    <button data-tab="clicks">Clics</button>
     <button data-tab="members">Membres</button>
     <button data-tab="pros">Pros et paiements</button>
     <button data-tab="events">Soirées</button>
@@ -102,6 +103,13 @@
     </div>
     <p class="muted" id="evoNote"></p>
     <div class="charts" id="charts"></div>
+  </section>
+
+  <section id="tab-clicks" class="hidden">
+    <div class="grid" id="cstats" style="margin-top:12px"></div>
+    <div class="charts" id="cchart" style="margin:12px 0"></div>
+    <div class="scroll"><table id="ct"></table></div>
+    <p class="muted">Clics sur vibesnight.app/app, comptés depuis le 17/12/2026 vers 17 h. Un clic n'est ni une personne ni une inscription : quelqu'un qui clique deux fois compte pour deux. « Sans origine » = le lien partagé sans ?de=…</p>
   </section>
 
   <section id="tab-members" class="hidden">
@@ -244,6 +252,27 @@
     Array.prototype.forEach.call(document.querySelectorAll('#periods button'), function (x) { x.classList.toggle('on', x === b); });
     evolution();
   };
+
+  // ---------- Clicks (17/12/2026) ----------
+  var SOURCES = { direct: 'Sans origine', insta: 'Bio Instagram', story: 'Stories', facebook: 'Page Facebook', 'fb-afters': "Groupes d'afters", 'fb-festivals': 'Groupes festivals',
+    'fb-soirees': 'Groupes soirées', dj: 'DJs', club: 'Clubs', media: 'Médias', amis: 'Amis', qr: 'QR code', tiktok: 'TikTok', autre: 'Autre' };
+  async function clicks() {
+    var c = await rpc('admin_clicks');
+    if (!c) return;
+    var d = c.days, sum = function (a) { return a.reduce(function (t, r) { return t + r.n; }, 0); };
+    $('cstats').innerHTML = [["Clics aujourd'hui", d[29].n], ['Clics hier', d[28].n], ['Clics (7 j)', sum(d.slice(-7))], ['Clics (30 j)', sum(d)],
+      ["Visites de la page d'accueil (7 j)", c.site_7d], ["Bouton App Store de l'accueil (7 j)", c.store_7d]].map(function (x) {
+      return '<div class="stat"><b>' + esc(fmt(x[1])) + '</b><span>' + esc(x[0]) + '</span></div>';
+    }).join('');
+    var kept = period; period = 'day'; // the chart's labels follow the Evolution tab's period
+    $('cchart').innerHTML = chart(d, 'n', 'Clics par jour, 30 derniers jours', 'sum');
+    period = kept;
+    $('ct').innerHTML = "<tr><th>D'où ils viennent</th><th>Aujourd'hui</th><th>Hier</th><th>7 jours</th><th>30 jours</th><th>iPhone</th><th>Android</th><th>Ordinateur</th></tr>"
+      + (c.sources.map(function (r) {
+        return '<tr><td><span style="color:#fff;font-weight:700">' + esc(Object.prototype.hasOwnProperty.call(SOURCES, r.source) ? SOURCES[r.source] : r.source) + '</span><br><span class="muted">' + (r.source === 'direct' ? '/app' : r.source === 'autre' ? '' : '/app?de=' + esc(r.source)) + '</span></td>'
+          + [r.d0, r.d1, r.d7, r.d30, r.iphone, r.android, r.ordinateur].map(function (n) { return '<td>' + esc(fmt(n)) + '</td>'; }).join('') + '</tr>';
+      }).join('') || '<tr><td colspan="8" class="muted">Aucun clic pour le moment.</td></tr>');
+  }
 
   // ---------- Members ----------
   async function members(more) {
@@ -408,8 +437,8 @@
   var loaded = {};
   function openTab(t) {
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.tab === t); });
-    ['overview', 'evolution', 'members', 'pros', 'events'].forEach(function (x) { $('tab-' + x).classList.toggle('hidden', x !== t); });
-    if (!loaded[t]) { loaded[t] = true; ({ overview: overview, evolution: evolution, members: function () { members(false); }, pros: pros, events: events })[t](); }
+    ['overview', 'evolution', 'clicks', 'members', 'pros', 'events'].forEach(function (x) { $('tab-' + x).classList.toggle('hidden', x !== t); });
+    if (!loaded[t]) { loaded[t] = true; ({ overview: overview, evolution: evolution, clicks: clicks, members: function () { members(false); }, pros: pros, events: events })[t](); }
   }
   $('tabs').onclick = function (ev) { var b = ev.target.closest('button'); if (b) openTab(b.dataset.tab); };
   $('mgo').onclick = function () { members(false); };
