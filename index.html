@@ -77,6 +77,14 @@
   <a href="/suppression-compte.html">Supprimer mon compte</a>
   <a href="mailto:contact@vibesnight.app">Contact</a>
 </nav>
+<p style="opacity:.6;font-size:13px;text-align:center">Ce site compte ses visites, sans cookie ni donnée personnelle.</p>
 </main>
+<script src="/clic.js"></script>
+<script>
+  if (window.clic) {
+    clic('site');
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) { a.addEventListener('click', function () { clic('store'); }); });
+  }
+</script>
 </body>
 </html>
