@@ -12,7 +12,12 @@
   // The counter must never block the way: without clic.js, the page still redirects.
   if (window.clic) clic('app');
   var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  location.replace(iphone ? 'https://apps.apple.com/fr/app/id6829547540' : '/' + location.search);
+  // App Store campaign link (19/12/2026): ct = where the click came from (?de=), so App Store Connect shows the
+  // downloads per origin (App Analytics, Campaigns). PT is the team's provider token, from App Store Connect.
+  var PT = '';
+  var store = 'https://apps.apple.com/fr/app/id6829547540';
+  if (PT) store += '?pt=' + PT + '&ct=' + encodeURIComponent((window.de || 'direct').replace(/[^a-z0-9-]/gi, '') || 'direct') + '&mt=8';
+  location.replace(iphone ? store : '/' + location.search);
 </script>
 </head>
 <body style="background:#07060f;color:#fff;font:18px system-ui;padding:40px">

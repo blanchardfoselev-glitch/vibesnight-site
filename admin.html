@@ -282,6 +282,8 @@
   }
 
   // ---------- Members ----------
+  // Photos are kept as paths in the public 'feed' bucket (19/12/2026: the console showed them broken).
+  function photo(p) { return /^https?:/.test(p) ? p : 'https://inrsrfrfvpzjykmshcor.supabase.co/storage/v1/object/public/feed/' + p; }
   async function members(more) {
     memberPage = more ? memberPage + 1 : 0;
     var rows = await rpc('admin_members', { q: $('mq').value, filter: $('mf').value, lim: 200, off: memberPage * 200 });
@@ -299,7 +301,7 @@
       }
       if (m.avatar_url) acts.push('<button class="ghost small" data-a="photo">Retirer la photo</button>');
       return '<tr data-id="' + esc(m.id) + '" data-name="' + esc(m.username || m.email) + '">'
-        + '<td>' + (m.avatar_url ? '<img class="av" src="' + esc(m.avatar_url) + '" alt="">' : '<div class="av"></div>') + '</td>'
+        + '<td>' + (m.avatar_url ? '<img class="av" src="' + esc(photo(m.avatar_url)) + '" alt="">' : '<div class="av"></div>') + '</td>'
         + '<td><span class="pseudo">' + esc(m.username || '—') + '</span>' + (m.city ? '<br><span class="muted">' + esc(m.city) + '</span>' : '')
         + (m.bio ? '<br><span class="muted">' + esc(m.bio.slice(0, 80)) + '</span>' : '') + '</td>'
         + '<td>' + esc(m.email) + '</td><td>' + day(m.created_at) + '</td><td>' + ago(m.last_sign_in_at) + '</td>'
