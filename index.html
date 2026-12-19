@@ -54,7 +54,7 @@
     <p>Gratuit pour les utilisateurs et les pros.</p>
     <div class="buttons">
       <a class="button" href="https://apps.apple.com/fr/app/id6829547540">Télécharger sur l'App Store</a>
-      <a class="button second" href="/testeurs.html">Android : rejoindre le test</a>
+      <a class="button second" href="https://play.google.com/store/apps/details?id=com.vibesnight.app">Télécharger sur Google Play</a>
     </div>
   </div>
   <img class="shot" src="/carte.jpg" width="720" height="1250" alt="La carte de VIBES avec les soirées de Paris">
@@ -83,7 +83,7 @@
 <script>
   if (window.clic) {
     clic('site');
-    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) { a.addEventListener('click', function () { clic('store'); }); });
+    document.querySelectorAll('a[href*="apps.apple.com"], a[href*="play.google.com"]').forEach(function (a) { a.addEventListener('click', function () { clic('store'); }); });
   }
 </script>
 </body>
