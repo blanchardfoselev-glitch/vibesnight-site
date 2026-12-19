@@ -109,6 +109,9 @@
     <div class="grid" id="cstats" style="margin-top:12px"></div>
     <div class="charts" id="cchart" style="margin:12px 0"></div>
     <div class="scroll"><table id="ct"></table></div>
+    <h2>Inscriptions par origine (30 jours)</h2>
+    <div class="scroll"><table id="cs"></table></div>
+    <p class="muted">Réponse à « Comment as-tu connu VIBES ? » à l'inscription (facultative, posée depuis le 19/12/2026 avec la mise à jour de l'appli). « Non dit » = pas de réponse ou inscrit avant.</p>
     <p class="muted">Clics sur vibesnight.app/app, comptés depuis le 17/12/2026 vers 17 h. Un clic n'est ni une personne ni une inscription : quelqu'un qui clique deux fois compte pour deux. « Sans origine » = le lien partagé sans ?de=…</p>
   </section>
 
@@ -271,7 +274,11 @@
       + (c.sources.map(function (r) {
         return '<tr><td><span style="color:#fff;font-weight:700">' + esc(Object.prototype.hasOwnProperty.call(SOURCES, r.source) ? SOURCES[r.source] : r.source) + '</span><br><span class="muted">' + (r.source === 'direct' ? '/app' : r.source === 'autre' ? '' : '/app?de=' + esc(r.source)) + '</span></td>'
           + [r.d0, r.d1, r.d7, r.d30, r.iphone, r.android, r.ordinateur].map(function (n) { return '<td>' + esc(fmt(n)) + '</td>'; }).join('') + '</tr>';
-      }).join('') || '<tr><td colspan="8" class="muted">Aucun clic pour le moment.</td></tr>');
+      }).join('') || '<tr><td colspan="8" class="muted">Aucun clic pour le moment.</td></tr>');    var HEARD = { insta: 'Instagram', groupes: 'Groupe Facebook', tiktok: 'TikTok', ami: 'Un ami', pro: 'Un DJ ou un club', autre: 'Autre', 'non dit': 'Non dit' };
+    var s = (await rpc('admin_signup_sources', { p_days: 30 })) || [];
+    $('cs').innerHTML = '<tr><th>Origine</th><th>Inscriptions</th><th>Dernière</th></tr>' + (s.map(function (r) {
+      return '<tr><td><span style="color:#fff;font-weight:700">' + esc(HEARD[r.source] || r.source) + '</span></td><td>' + esc(fmt(r.signups)) + '</td><td>' + ago(r.last_signup) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="muted">Aucune inscription.</td></tr>');
   }
 
   // ---------- Members ----------
