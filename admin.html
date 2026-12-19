@@ -277,7 +277,7 @@
   // ---------- Members ----------
   async function members(more) {
     memberPage = more ? memberPage + 1 : 0;
-    var rows = await rpc('admin_members', { q: $('mq').value, filter: $('mf').value, lim: 50, off: memberPage * 50 });
+    var rows = await rpc('admin_members', { q: $('mq').value, filter: $('mf').value, lim: 200, off: memberPage * 200 });
     var head = '<tr><th></th><th>Membre</th><th>E-mail</th><th>Inscrit</th><th>Dernière connexion</th><th>Posts</th><th>Abonnés</th><th>Soirées</th><th>État</th><th></th></tr>';
     var html = rows.map(function (m) {
       var state = (m.banned_at ? tag('Banni', 'bad') : m.suspended_at ? tag('Suspendu', 'warn') : m.paused ? tag('En pause', 'warn') : tag('Actif', 'ok'))
